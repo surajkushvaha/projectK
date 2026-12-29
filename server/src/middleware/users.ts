@@ -1,12 +1,19 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { refreshDatabase, getDatabase, saveDatabase } from './common';
-import { APIResponse, User } from 'src/interface/dbinterface';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
+import { APIResponse, PublicUser, User } from '../interface/dbinterface';
+import { APP_CONSTANTS } from '../constants/app.constants';
 import { logger } from './logger';
+import { hashPassword, verifyPassword } from './password';
 import { validateUser } from './validators';
 
 let users: User[] = [];
+
+const toPublicUser = (user: User): PublicUser => {
+  const publicUser: Partial<User> = { ...user };
+  delete publicUser.password;
+  return publicUser as PublicUser;
+};
 
 const setUsersData = (): void => {
   refreshDatabase();
@@ -62,10 +69,14 @@ const addUser = (user: User): APIResponse => {
   const userDir = path.resolve(__dirname, '../../uploads/', user._id);
   fs.mkdirSync(userDir, { recursive: true });
 
-  users.push(user);
+  users.push({ ...user, password: hashPassword(user.password) });
   updateUsersData();
 
-  return { success: true, message: 'User signup successful', data: user };
+  return {
+    success: true,
+    message: 'User signup successful',
+    data: toPublicUser(user),
+  };
 };
 
 const getUserList = (): User[] => {
@@ -81,7 +92,11 @@ const updateUserById = (userId: string, newData: User): APIResponse => {
   setUsersData();
   const userIndex = users.findIndex((user) => user._id === userId);
   if (userIndex !== -1) {
-    users[userIndex] = { ...users[userIndex], ...newData };
+    users[userIndex] = {
+      ...users[userIndex],
+      ...newData,
+      password: hashPassword(newData.password),
+    };
     updateUsersData();
     logger.success('User updated successfully');
     return { success: true, message: 'User updated successfully' };
@@ -101,7 +116,7 @@ const deleteUserById = (userId: string): APIResponse => {
     return {
       success: true,
       message: 'User deleted successfully',
-      data: deletedUser,
+      data: toPublicUser(deletedUser),
     };
   } else {
     logger.alert('User not found.');
@@ -113,7 +128,7 @@ const changePassword = (userId: string, newPassword: string): APIResponse => {
   setUsersData();
   const userIndex = users.findIndex((user) => user._id === userId);
   if (userIndex !== -1) {
-    users[userIndex].password = newPassword;
+    users[userIndex].password = hashPassword(newPassword);
     updateUsersData();
     return { success: true, message: 'Password changed successfully' };
   } else {
@@ -126,11 +141,13 @@ const getUserByEmailAndPassword = (
   password: string,
 ): APIResponse => {
   setUsersData();
-  const loginUser = users.find(
-    (user) => user.email === email && user.password === password,
-  );
-  if (loginUser) {
-    return { success: true, message: 'Login successful', data: loginUser };
+  const loginUser = users.find((user) => user.email === email);
+  if (loginUser && verifyPassword(password, loginUser.password)) {
+    return {
+      success: true,
+      message: 'Login successful',
+      data: toPublicUser(loginUser),
+    };
   } else {
     return { success: false, message: 'Invalid email or password' };
   }

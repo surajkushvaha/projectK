@@ -1,8 +1,8 @@
 import * as fs from 'fs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { refreshDatabase, getDatabase, saveDatabase } from './common';
-import { FileSystem, APIResponse } from 'src/interface/dbinterface';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
+import { FileSystem, APIResponse } from '../interface/dbinterface';
+import { APP_CONSTANTS } from '../constants/app.constants';
 import { logger } from './logger';
 import { validateFileSystem } from './validators';
 
@@ -189,7 +189,7 @@ const copyFileToAnotherFolder = (
   setFilesData();
   const file = getFileById(fileId);
   if (file) {
-    const newFile = { ...file, _id: uuidv4(), folderId: newFolderId };
+    const newFile = { ...file, _id: randomUUID(), folderId: newFolderId };
     setNewFileData(newFile);
     logger.success('File copied successfully');
     return {

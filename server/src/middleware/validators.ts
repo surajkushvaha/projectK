@@ -4,7 +4,7 @@ import {
   User,
   Role,
   APIResponse,
-} from 'src/interface/dbinterface';
+} from '../interface/dbinterface';
 
 const validateFields = (object: any, requiredFields: string[]): APIResponse => {
   for (const field of requiredFields) {

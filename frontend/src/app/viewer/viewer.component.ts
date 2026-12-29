@@ -1,9 +1,11 @@
-import {  Component, ElementRef, Input, ViewChild } from '@angular/core';
+import {  Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import WebViewer, { WebViewerInstance, WebViewerOptions,Core, UI } from "@pdftron/webviewer";
 import { FileDetails, webViewerDetails } from '../declaredValues/webviewer.constants';
 
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-viewer',
   templateUrl: './viewer.component.html',
   styleUrl: './viewer.component.scss'
@@ -34,7 +36,7 @@ export class ViewerComponent {
     })
   }
   
-  ngOnDistroy(): void {
+  ngOnDestroy(): void {
     this.wvInstance?.UI.dispose();
   }
 }

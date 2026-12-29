@@ -1,9 +1,9 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
-import { APIResponse, User } from 'src/interface/dbinterface';
-import { refreshDatabase } from 'src/middleware/common';
-import { logger } from 'src/middleware/logger';
-import { AuthService } from 'src/services/auth.service';
+import { APP_CONSTANTS } from '../constants/app.constants';
+import { APIResponse, User } from '../interface/dbinterface';
+import { refreshDatabase } from '../middleware/common';
+import { logger } from '../middleware/logger';
+import { AuthService } from '../services/auth.service';
 
 @Controller()
 export class AuthController {
@@ -11,7 +11,7 @@ export class AuthController {
 
   @Post(APP_CONSTANTS.PATH.LOGIN)
   loginApp(@Body() body: any): APIResponse {
-    if (body.email && body.password) {
+    if (typeof body?.email === 'string' && typeof body.password === 'string') {
       return this.authService.getLogin(body.email, body.password);
     }
     logger.alert('Invalid request format.');
@@ -24,7 +24,8 @@ export class AuthController {
   @Post(APP_CONSTANTS.PATH.SIGNUP)
   signupApp(@Body() body: User): APIResponse {
     refreshDatabase();
-    if (body.username && body.password && body.email) {
+    const fields = [body?.username, body?.password, body?.email];
+    if (fields.every((field) => typeof field === 'string' && field)) {
       return this.authService.createUser(body);
     }
     logger.alert('Invalid input data format.');

@@ -1,8 +1,8 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
-import { APIResponse } from 'src/interface/dbinterface';
-import { refreshDatabase } from 'src/middleware/common';
-import { AuthService } from 'src/services/auth.service';
+import { APP_CONSTANTS } from '../constants/app.constants';
+import { APIResponse } from '../interface/dbinterface';
+import { refreshDatabase } from '../middleware/common';
+import { AuthService } from '../services/auth.service';
 
 @Controller()
 export class FolderController {

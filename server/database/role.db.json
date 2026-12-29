@@ -18,5 +18,25 @@
     },
     "createdAt": "2024-06-23T14:13:29+05:30",
     "updatedAt": "2024-06-23T14:13:29+05:30"
+  },
+  {
+    "_id": "a3e2ebcf-0563-4f13-9bb6-c5e76e274249",
+    "name": "Viewer",
+    "permissions": {
+      "canCreateFile": false,
+      "canCreateFolder": false,
+      "canDeleteFile": false,
+      "canDeleteFolder": false,
+      "canViewFile": true,
+      "canViewFolder": true,
+      "canDownloadFile": false,
+      "canDownloadFolder": false,
+      "canRenameFile": false,
+      "canRenameFolder": false,
+      "canUploadFile": false,
+      "canUploadFolder": false
+    },
+    "createdAt": "2026-12-29T00:00:00+00:00",
+    "updatedAt": "2026-12-29T00:00:00+00:00"
   }
 ]

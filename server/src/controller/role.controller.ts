@@ -1,9 +1,9 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import { APP_CONSTANTS, permissionKeys } from 'src/constants/app.constants';
-import { APIResponse, PermissionKeys, Role } from 'src/interface/dbinterface';
-import { refreshDatabase } from 'src/middleware/common';
-import { logger } from 'src/middleware/logger';
-import { RoleService } from 'src/services/role.service';
+import { APP_CONSTANTS, permissionKeys } from '../constants/app.constants';
+import { APIResponse, PermissionKeys, Role } from '../interface/dbinterface';
+import { refreshDatabase } from '../middleware/common';
+import { logger } from '../middleware/logger';
+import { RoleService } from '../services/role.service';
 @Controller()
 export class RoleController {
   constructor(private readonly roleService: RoleService) {}

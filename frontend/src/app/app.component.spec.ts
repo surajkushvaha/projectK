@@ -1,15 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter, RouterOutlet } from '@angular/router';
 import { AppComponent } from './app.component';
+import { MediaPlayerComponent } from './media-player/media-player.component';
+import { ViewerComponent } from './viewer/viewer.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
+      imports: [RouterOutlet],
+      providers: [provideRouter([])],
       declarations: [
-        AppComponent
+        AppComponent, ViewerComponent, MediaPlayerComponent
       ],
     }).compileComponents();
   });
@@ -20,16 +21,11 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'angular-webviewer'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('angular-webviewer');
-  });
-
-  it('should render title', () => {
+  it('should show nothing but the router outlet before a file is chosen', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-webviewer');
+    expect(compiled.querySelector('router-outlet')).toBeTruthy();
+    expect(compiled.querySelector('app-viewer, app-media-player')).toBeNull();
   });
 });

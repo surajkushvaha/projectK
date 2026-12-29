@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import * as moment from 'moment';
-import { APIResponse, Role } from 'src/interface/dbinterface';
-import { getRoleList, setNewRoleData } from 'src/middleware/roles';
-import { v4 as uuidv4 } from 'uuid';
+import moment from 'moment';
+import { APIResponse, Role } from '../interface/dbinterface';
+import { getRoleList, setNewRoleData } from '../middleware/roles';
+import { randomUUID } from 'node:crypto';
 
 @Injectable()
 export class RoleService {
@@ -23,7 +23,7 @@ export class RoleService {
   }
   createRole(role: Role): APIResponse {
     return setNewRoleData({
-      _id: uuidv4(),
+      _id: randomUUID(),
       name: role.name,
       permissions: {
         canCreateFile: role.permissions.canCreateFile || false,

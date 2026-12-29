@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { File } from 'buffer';
 import JSZip from 'jszip';
 import { FileDetail, FolderList } from '../interfaces/skeleton.interface';
 
 
 @Component({
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-file-uploader',
   templateUrl: './file-uploader.component.html',
   styleUrl: './file-uploader.component.scss',
