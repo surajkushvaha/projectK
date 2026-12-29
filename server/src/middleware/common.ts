@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
+import { APP_CONSTANTS } from '../constants/app.constants';
 import { logger } from './logger';
 
 const getdbPath = (dbname: string) => {

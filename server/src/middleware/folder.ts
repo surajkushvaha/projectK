@@ -1,10 +1,10 @@
-import { APIResponse, FolderSystem } from 'src/interface/dbinterface';
+import { APIResponse, FolderSystem } from '../interface/dbinterface';
 import { refreshDatabase, getDatabase, saveDatabase } from './common';
 import { deleteFileById, getFilesByFolderId } from './files';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
+import { APP_CONSTANTS } from '../constants/app.constants';
 import { logger } from './logger';
 import { validateFolderSystem } from './validators';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 
 let folders: FolderSystem[] = [];
 
@@ -200,7 +200,7 @@ const copyFolderToAnotherFolder = (
 
   const newFolder = {
     ...folder,
-    _id: uuidv4(),
+    _id: randomUUID(),
     parent: newParentFolderId,
   };
   setNewFolderData(newFolder);

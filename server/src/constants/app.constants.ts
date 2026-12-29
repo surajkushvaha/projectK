@@ -1,4 +1,4 @@
-import { PermissionKeys } from 'src/interface/dbinterface';
+import { PermissionKeys } from '../interface/dbinterface';
 
 export const APP_CONSTANTS = {
   HOSTNAME: 'localhost',

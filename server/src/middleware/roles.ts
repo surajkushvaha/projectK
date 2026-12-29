@@ -1,6 +1,6 @@
-import { APIResponse, Role } from 'src/interface/dbinterface';
+import { APIResponse, Role } from '../interface/dbinterface';
 import { refreshDatabase, getDatabase, saveDatabase } from './common';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
+import { APP_CONSTANTS } from '../constants/app.constants';
 import { logger } from './logger';
 import { validateRole } from './validators';
 

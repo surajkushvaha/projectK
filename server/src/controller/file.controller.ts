@@ -1,7 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
-import { APP_CONSTANTS } from 'src/constants/app.constants';
-import { APIResponse } from 'src/interface/dbinterface';
-import { FileService } from 'src/services/file.service';
+import { APP_CONSTANTS } from '../constants/app.constants';
+import { APIResponse } from '../interface/dbinterface';
+import { FileService } from '../services/file.service';
 
 @Controller(APP_CONSTANTS.PATH.FILES)
 export class FileController {

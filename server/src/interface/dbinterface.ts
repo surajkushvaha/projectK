@@ -42,6 +42,9 @@ export interface User {
   updatedAt: string;
 }
 
+/** What the API returns: never the password hash. */
+export type PublicUser = Omit<User, 'password'>;
+
 export interface Role {
   _id: string;
   name: string;

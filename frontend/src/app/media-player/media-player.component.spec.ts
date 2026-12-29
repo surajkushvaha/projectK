@@ -14,6 +14,7 @@ describe('MediaPlayerComponent', () => {
     
     fixture = TestBed.createComponent(MediaPlayerComponent);
     component = fixture.componentInstance;
+    component.fileDetails = { url: '', ext: 'mp4' };
     fixture.detectChanges();
   });
 

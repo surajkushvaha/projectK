@@ -1,9 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import * as moment from 'moment';
-import { APIResponse, User } from 'src/interface/dbinterface';
-import { getRoleList } from 'src/middleware/roles';
-import { addUser, getUserByEmailAndPassword } from 'src/middleware/users';
-import { v4 as uuidv4 } from 'uuid';
+import moment from 'moment';
+import { APIResponse, User } from '../interface/dbinterface';
+import { getRoleList } from '../middleware/roles';
+import {
+  addUser,
+  getUserByEmailAndPassword,
+  getUserList,
+} from '../middleware/users';
+import { randomUUID } from 'node:crypto';
 
 @Injectable()
 export class AuthService {
@@ -11,13 +15,17 @@ export class AuthService {
     return getUserByEmailAndPassword(email, password);
   }
   createUser(user: User): APIResponse {
+    // Only the first account is an administrator; the rest can view.
+    const roleName = getUserList().length ? 'Viewer' : 'Administrator';
+    const role = getRoleList().find((r) => r.name === roleName);
+    if (!role) {
+      return { success: false, message: `Role ${roleName} is missing` };
+    }
     return addUser({
-      _id: uuidv4(),
+      _id: randomUUID(),
       username: user.username,
       email: user.email,
-      roleId: getRoleList().filter(
-        (role: any) => role.name == 'Administrator',
-      )[0]._id,
+      roleId: role._id,
       password: user.password,
       createdAt: moment().format(),
       updatedAt: moment().format(),

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { APIResponse } from 'src/interface/dbinterface';
-import { logger } from 'src/middleware/logger';
+import { APIResponse } from '../interface/dbinterface';
+import { logger } from '../middleware/logger';
 
 @Injectable()
 export class FileService {
